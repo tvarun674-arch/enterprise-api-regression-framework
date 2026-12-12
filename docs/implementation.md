@@ -1,0 +1,3 @@
+# API regression laboratory
+Java 17 local catalog API; synthetic fixtures only. Run mvn -DskipTests package, set QA_TOKEN to a local test token, start java -cp target/classes qa.Api, then mvn test in another terminal with the same token. Import postman/Regression.json and set token. CI publishes reports.
+152 TestNG instances: 50 product contracts, 50 authorization checks, 40 out-of-range IDs, 10 malformed IDs, health and unsupported method. Parallel data providers use four threads. These are parameterized scenarios, not 152 independent business workflows. The catalog is read-only; no production authentication or persistent database is claimed.
